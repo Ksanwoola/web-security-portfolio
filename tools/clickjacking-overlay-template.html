@@ -1,0 +1,41 @@
+<!--
+  Basic clickjacking overlay: invisible iframe over a visible decoy.
+
+  Usage:
+    1. Set the iframe's src to the real target page (it must load with the
+       victim's own session — no auth bypass needed here, just UI redressing).
+    2. Measure the real target button's position:
+         - Open DevTools on the REAL target page.
+         - Resize your browser window to match the iframe's width/height
+           below (500x700 here) BEFORE measuring — e.g. Firefox Responsive
+           Design Mode (Ctrl+Shift+M). Measuring at full window width gives
+           WRONG coordinates, since pages reflow differently at different
+           widths. This is the single most common mistake across every
+           clickjacking lab.
+         - Run: document.querySelector('your-button-selector').getBoundingClientRect()
+    3. Set the decoy div's top/left/width/height to match.
+
+  Debugging tip: if alignment seems off, temporarily set the iframe's
+  opacity to 0.5 (not 0.0001) so you can SEE both layers at once and
+  visually confirm overlap, then lower opacity back down once confirmed.
+-->
+<style>
+  iframe {
+    position: relative;
+    width: 500px;
+    height: 700px;
+    opacity: 0.0001;  /* invisible but still fully clickable; use 0.5 temporarily to debug alignment */
+    z-index: 2;       /* ABOVE the decoy — intercepts the actual click */
+  }
+  #decoy {
+    position: absolute;
+    top: 0px;     /* <-- set from getBoundingClientRect() */
+    left: 0px;    /* <-- set from getBoundingClientRect() */
+    width: 150px; /* match or exceed the real button's width for tolerance */
+    height: 35px; /* match or exceed the real button's height for tolerance */
+    z-index: 1;   /* BELOW the iframe — only visible through its transparency */
+  }
+</style>
+
+<div id="decoy">Click me</div>
+<iframe src="https://TARGET-DOMAIN/vulnerable-page"></iframe>

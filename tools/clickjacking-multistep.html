@@ -1,0 +1,45 @@
+<!--
+  Multistep clickjacking: one iframe, two decoys, for an action that
+  requires two sequential clicks across a page navigation (e.g. a
+  "delete" button that navigates to an "are you sure?" confirmation page).
+
+  Because the iframe navigates internally when the first invisible click
+  fires, only ONE iframe is needed. But you need a SEPARATELY measured and
+  positioned decoy for each step, since the two target elements sit at
+  different coordinates on their respective pages.
+
+  IMPORTANT: measure each step's coordinates on the page that will actually
+  be loaded AT THAT POINT in the sequence (not just the page initially
+  loaded), and always at the iframe's real rendering width (see
+  clickjacking-overlay-template.html for the measurement procedure).
+-->
+<style>
+  iframe {
+    position: relative;
+    width: 500px;
+    height: 700px;
+    opacity: 0.0001;
+    z-index: 2;
+  }
+  #first {
+    position: absolute;
+    top: 0px;    /* <-- coordinates of the FIRST button, on the INITIAL page */
+    left: 0px;
+    width: 150px;
+    height: 35px;
+    z-index: 1;
+  }
+  #next {
+    position: absolute;
+    top: 0px;    /* <-- coordinates of the SECOND button, on the page the
+                        iframe navigates to AFTER the first click */
+    left: 0px;
+    width: 150px;
+    height: 35px;
+    z-index: 1;
+  }
+</style>
+
+<div id="first">Click me first</div>
+<div id="next">Click me next</div>
+<iframe src="https://TARGET-DOMAIN/initial-page"></iframe>

