@@ -33,17 +33,18 @@ See [`writeups/`](./writeups) for the full topic-by-topic breakdown.
 
 ```
 writeups/
-  sql-injection/   — UNION attacks, blind SQLi, filter bypasses
-  xss/             — reflected/stored/DOM-based XSS, context-specific bypasses, exploitation chains, CSP bypasses
-  csrf/            — one file per lab: token-validation bypasses, SameSite bypasses, Referer bypasses
-  clickjacking/     — one file per lab: overlay attacks, frame-buster bypass, multistep attacks
+  sql-injection/   — README index + one file per lab (lab-01.md ... lab-18.md)
+  xss/             — README index + one file per lab (lab-01.md ... lab-30.md)
+  csrf/            — README index + one file per lab (lab-01.md ... lab-11.md)
+  clickjacking/    — README index + one file per lab (lab-01.md ... lab-05.md)
 tools/             — reusable PoC scripts and HTML templates built while solving the labs above
 notes/             — consolidated cheat sheets: general pentesting tricks, recurring mistakes, debugging patterns
 ```
 
 ## How to use this repo
 
-- Each file in `writeups/` explains the **mechanism** first (why the vulnerability exists), then the **exploit** (the actual payload/technique), then **lessons** (what made it tricky, what generalizes to other targets).
+- Each topic's `README.md` is a clickable list of every lab in solve order — open `lab-01.md` and use **Next →** at the bottom of each page to work straight through the topic, or jump to a specific lab from the index.
+- Each lab file gives the **payload that worked**, **why it worked**, and (where there's a story) the debugging detour that got there.
 - `tools/` templates are meant to be copied and adapted — most need a target domain, a few coordinates, or a payload swapped in, not written from scratch.
 - `notes/` are the cross-cutting lessons that kept coming up across many different labs — worth reading even if you're not working through PortSwigger specifically.
 

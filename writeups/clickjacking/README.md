@@ -10,11 +10,13 @@ Clickjacking (UI redressing) tricks a logged-in victim into clicking something t
 
 ## Labs
 
-1. [Basic clickjacking with CSRF token protection](./01-basic-clickjacking.md)
-2. [Clickjacking with form input data prefilled from a URL parameter](./02-prefilled-form-input.md)
-3. [Clickjacking with a frame buster script](./03-frame-buster-bypass.md)
-4. [Exploiting clickjacking vulnerability to trigger DOM-based XSS](./04-dom-xss-combo.md)
-5. [Multistep clickjacking](./05-multistep-clickjacking.md)
+Click into each lab for the payload, why it worked, and the debugging story — then use **Next →** at the bottom to keep going.
+
+1. [Basic clickjacking with CSRF token protection](./lab-01.md)
+2. [Clickjacking with form input data prefilled from a URL parameter](./lab-02.md)
+3. [Clickjacking with a frame buster script](./lab-03.md)
+4. [Exploiting clickjacking vulnerability to trigger DOM-based XSS](./lab-04.md)
+5. [Multistep clickjacking](./lab-05.md)
 
 ## Core technique, reusable across all labs
 
