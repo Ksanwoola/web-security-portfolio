@@ -1,6 +1,6 @@
 # Cross-origin resource sharing (CORS)
 
-**Status: In progress — 1/3 labs solved**
+**Status: In progress — 2/3 labs solved**
 
 ## What makes this category different
 
@@ -13,12 +13,14 @@ The normal rule is simple: a request can go out cross-origin, but the sending pa
 Click into each lab for the payload, why it worked, and the debugging story — then use **Next →** at the bottom to keep going.
 
 1. [CORS vulnerability with basic origin reflection](./lab-01.md) — Apprentice
+2. [CORS vulnerability with trusted null origin](./lab-02.md) — Apprentice
 
 ## Cross-cutting lessons
 
 - The exploit server's Body field runs as the literal HTTP response — plain JavaScript with no `<script>` tags is just inert text to the browser. Always confirm a payload actually *executed* (DevTools Network tab on a self-test), not just that the exploit page *loaded*.
 - `Access-Control-Allow-Credentials: true` is what makes a reflected-origin CORS bug exploitable for session-authenticated data, not just public endpoints — check for it alongside the ACAO header.
 - A non-2xx status on the exfiltration request itself (e.g. hitting `/log/<value>` on the exploit server) doesn't mean the value wasn't captured — the request still gets logged even if the exploit server has no real route to serve it.
+- A sandboxed iframe with no `allow-same-origin` forces its content to run with origin `null` — the standard way to exploit a CORS config that specifically trusts the literal `null` origin. Pair it with `srcdoc` to get inline script running inside that sandbox without needing a second hosted page.
 
 ---
 
