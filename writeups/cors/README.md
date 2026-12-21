@@ -1,6 +1,6 @@
 # Cross-origin resource sharing (CORS)
 
-**Status: In progress — 2/3 labs solved**
+**Status: Complete — 3/3 labs**
 
 ## What makes this category different
 
@@ -14,6 +14,7 @@ Click into each lab for the payload, why it worked, and the debugging story — 
 
 1. [CORS vulnerability with basic origin reflection](./lab-01.md) — Apprentice
 2. [CORS vulnerability with trusted null origin](./lab-02.md) — Apprentice
+3. [CORS vulnerability with trusted insecure protocols](./lab-03.md) — Expert
 
 ## Cross-cutting lessons
 
@@ -21,6 +22,7 @@ Click into each lab for the payload, why it worked, and the debugging story — 
 - `Access-Control-Allow-Credentials: true` is what makes a reflected-origin CORS bug exploitable for session-authenticated data, not just public endpoints — check for it alongside the ACAO header.
 - A non-2xx status on the exfiltration request itself (e.g. hitting `/log/<value>` on the exploit server) doesn't mean the value wasn't captured — the request still gets logged even if the exploit server has no real route to serve it.
 - A sandboxed iframe with no `allow-same-origin` forces its content to run with origin `null` — the standard way to exploit a CORS config that specifically trusts the literal `null` origin. Pair it with `srcdoc` to get inline script running inside that sandbox without needing a second hosted page.
+- A CORS config that trusts a domain "regardless of protocol" is exploitable even without a real MITM position, if some other bug (like an XSS on an insecure subdomain) can get attacker JS running there — and Chrome's own HTTPS-upgrade bookkeeping can sometimes be raced to force a plain-HTTP load of a URL that would otherwise get silently upgraded.
 
 ---
 

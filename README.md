@@ -25,7 +25,7 @@ Tooling: Kali Linux in a VM, Burp Suite Professional (proxy, Repeater, Intruder,
 | Cross-Site Request Forgery (CSRF) | ✅ Complete | 11/11 |
 | Clickjacking | ✅ Complete | 5/5 |
 | DOM-based vulnerabilities | ✅ Complete | 7/7 |
-| Cross-origin resource sharing (CORS) | ⏳ In progress | 2/3 |
+| Cross-origin resource sharing (CORS) | ✅ Complete | 3/3 |
 | Everything else in the Academy | 🔜 Not started | — |
 
 See [`writeups/`](./writeups) for the full topic-by-topic breakdown.
@@ -39,7 +39,7 @@ writeups/
   csrf/            — README index + one file per lab (lab-01.md ... lab-11.md)
   clickjacking/    — README index + one file per lab (lab-01.md ... lab-05.md)
   dom-based/       — README index + one file per lab (lab-01.md ... lab-07.md)
-  cors/            — README index + one file per lab (lab-01.md, lab-02.md so far, in progress)
+  cors/            — README index + one file per lab (lab-01.md ... lab-03.md)
 tools/             — reusable PoC scripts and HTML templates built while solving the labs above
 notes/             — consolidated cheat sheets: general pentesting tricks, recurring mistakes, debugging patterns
 ```

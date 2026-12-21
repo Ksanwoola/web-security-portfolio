@@ -46,4 +46,4 @@ A sandboxed iframe with no `allow-same-origin` is the standard way to make a req
 
 ---
 
-[← Lab 1](./lab-01.md) · [All CORS labs](./README.md)
+[← Lab 1](./lab-01.md) · [All CORS labs](./README.md) · [Lab 3 →](./lab-03.md)
