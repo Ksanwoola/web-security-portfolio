@@ -1,6 +1,6 @@
 # DOM-based vulnerabilities
 
-**Status: In progress — 5 labs solved so far**
+**Status: Complete — 7/7 labs**
 
 ## What makes this category different
 
@@ -17,6 +17,8 @@ Click into each lab for the payload, why it worked, and the debugging story — 
 3. [DOM XSS using web messages and JSON.parse](./lab-03.md)
 4. [DOM-based open redirection](./lab-04.md)
 5. [DOM-based cookie manipulation](./lab-05.md)
+6. [Exploiting DOM clobbering to enable XSS](./lab-06.md) — Expert
+7. [Clobbering DOM attributes to bypass HTML filters](./lab-07.md) — Expert
 
 ## Cross-cutting lessons
 
@@ -25,6 +27,8 @@ Click into each lab for the payload, why it worked, and the debugging story — 
 - **The URL fragment (`#...`) is never sent to the server.** When a client-side sink reads the full `window.location`/`location.href`, but the obvious query-parameter injection point is validated server-side, move the payload into the fragment instead — it still reaches the client-side JS, but is invisible to any server-side check.
 - **Every lab instance and its exploit server get a freshly-allocated, unique subdomain ID each time.** Never reuse a domain or exploit-server ID copied from an earlier lab/session, even if the lab type looks identical — always re-copy both fresh from the currently-open tabs.
 - **A `JSON.parse(e.data)` listener needs genuinely valid JSON**, or it silently discards the message in a `catch` block before any sink is ever reached. Don't assume a plain-string trick from one lab carries over to a lab that expects structured data.
+- **DOM clobbering needs no `<script>` tags or event handlers to plant itself** — just a nested pair of elements sharing the same `id`/`name`. That's exactly why a sanitizer that only strips "obviously dangerous" markup can still be bypassed: the danger is in what the page's (or a sanitizer library's own) JavaScript does with a global variable it never expected to be overwritable.
+- **A sanitizer's own internal config/state can itself be clobbered.** It's not just the target page's variables that are at risk — a third-party sanitizer library (HTMLJanitor, in Lab 7) can have its own filtering logic defeated from the inside if it doesn't defensively guard its own properties against the HTML it's currently sanitizing.
 
 ---
 
