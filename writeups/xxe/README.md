@@ -1,6 +1,6 @@
 # XML external entity (XXE) injection
 
-**Status: In progress — 5/9 labs solved**
+**Status: In progress — 6/9 labs solved**
 
 ## What makes this category different
 
@@ -13,6 +13,7 @@ XXE bugs live wherever an application parses XML you control — a "submit as XM
 3. [Blind XXE with out-of-band interaction](./lab-03.md) — Practitioner
 4. [Blind XXE with out-of-band interaction via XML parameter entities](./lab-04.md) — Practitioner
 5. [Exploiting blind XXE to exfiltrate data using a malicious external DTD](./lab-05.md) — Practitioner
+6. [Exploiting blind XXE to retrieve data via error messages](./lab-06.md) — Practitioner
 
 ## Cross-cutting lessons
 
@@ -24,6 +25,8 @@ XXE bugs live wherever an application parses XML you control — a "submit as XM
 - When a sink gives no visible response signal, switch to out-of-band detection (Burp Collaborator) rather than assuming the sink isn't vulnerable — same approach as blind SQL injection.
 - If regular external entities get blocked by a filter, try XML parameter entities (`%name;`, declared and referenced only inside the DTD) — a syntactically distinct path to the same external-fetch behavior that often slips past naive blocklists.
 - A blind sink with no reflection can still exfiltrate data via a malicious external DTD that chains two entities (read a file, then fetch a URL built from it) — and judge success by the out-of-band hit, not by the HTTP response, since a parser can act on malicious entities and still return an unrelated error afterward.
+- A blind sink can also leak data with zero OOB infrastructure: force a parse-time error whose message echoes the leaked content (feed a file's contents into a path the parser is guaranteed to fail to open), then read the error text in the response.
+- Read Java exception messages character-for-character when debugging — they usually name exactly what was malformed (a leftover placeholder, a missing prefix, a malformed hostname).
 
 ---
 

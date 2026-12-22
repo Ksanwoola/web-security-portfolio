@@ -46,3 +46,4 @@ For OOB-based exfiltration, judge success by the side channel (the external acce
 ---
 
 [← Lab 4](./lab-04.md) · [All XXE labs](./README.md) · [Lab 6 →](./lab-06.md)
+
