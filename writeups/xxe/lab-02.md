@@ -45,3 +45,4 @@ Cloud metadata endpoints are a standard, high-value SSRF target. They're not a n
 ---
 
 [← Lab 1](./lab-01.md) · [All XXE labs](./README.md) · [Lab 3 →](./lab-03.md)
+

@@ -1,6 +1,6 @@
 # XML external entity (XXE) injection
 
-**Status: In progress — 2/9 labs solved**
+**Status: In progress — 3/9 labs solved**
 
 ## What makes this category different
 
@@ -10,6 +10,7 @@ XXE bugs live wherever an application parses XML you control — a "submit as XM
 
 1. [Exploiting XXE using external entities to retrieve files](./lab-01.md) — Apprentice
 2. [Exploiting XXE to perform SSRF attacks](./lab-02.md) — Apprentice
+3. [Blind XXE with out-of-band interaction](./lab-03.md) — Practitioner
 
 ## Cross-cutting lessons
 
@@ -18,6 +19,7 @@ XXE bugs live wherever an application parses XML you control — a "submit as XM
 - `/etc/passwd` is the standard file-read proof-of-concept target — it's always present and world-readable, but contains no passwords (those are in root-only `/etc/shadow`).
 - Direct (non-blind) XXE labs solve automatically the moment the targeted content round-trips back in a response — no separate submission step.
 - A `SYSTEM` entity isn't limited to `file://` paths — pointing it at an internal-only URL (like a cloud metadata endpoint) turns XXE into SSRF, with the vulnerable server making the request on your behalf.
+- When a sink gives no visible response signal, switch to out-of-band detection (Burp Collaborator) rather than assuming the sink isn't vulnerable — same approach as blind SQL injection.
 
 ---
 
