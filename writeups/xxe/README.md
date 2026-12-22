@@ -1,6 +1,6 @@
 # XML external entity (XXE) injection
 
-**Status: In progress — 4/9 labs solved**
+**Status: In progress — 5/9 labs solved**
 
 ## What makes this category different
 
@@ -12,6 +12,7 @@ XXE bugs live wherever an application parses XML you control — a "submit as XM
 2. [Exploiting XXE to perform SSRF attacks](./lab-02.md) — Apprentice
 3. [Blind XXE with out-of-band interaction](./lab-03.md) — Practitioner
 4. [Blind XXE with out-of-band interaction via XML parameter entities](./lab-04.md) — Practitioner
+5. [Exploiting blind XXE to exfiltrate data using a malicious external DTD](./lab-05.md) — Practitioner
 
 ## Cross-cutting lessons
 
@@ -22,6 +23,7 @@ XXE bugs live wherever an application parses XML you control — a "submit as XM
 - A `SYSTEM` entity isn't limited to `file://` paths — pointing it at an internal-only URL (like a cloud metadata endpoint) turns XXE into SSRF, with the vulnerable server making the request on your behalf.
 - When a sink gives no visible response signal, switch to out-of-band detection (Burp Collaborator) rather than assuming the sink isn't vulnerable — same approach as blind SQL injection.
 - If regular external entities get blocked by a filter, try XML parameter entities (`%name;`, declared and referenced only inside the DTD) — a syntactically distinct path to the same external-fetch behavior that often slips past naive blocklists.
+- A blind sink with no reflection can still exfiltrate data via a malicious external DTD that chains two entities (read a file, then fetch a URL built from it) — and judge success by the out-of-band hit, not by the HTTP response, since a parser can act on malicious entities and still return an unrelated error afterward.
 
 ---
 
