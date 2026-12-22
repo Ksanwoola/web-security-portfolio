@@ -41,3 +41,4 @@ When a blind sink can be forced into throwing a parser-level error — by feedin
 ---
 
 [← Lab 5](./lab-05.md) · [All XXE labs](./README.md) · [Lab 7 →](./lab-07.md)
+

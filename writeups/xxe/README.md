@@ -1,6 +1,6 @@
 # XML external entity (XXE) injection
 
-**Status: In progress — 6/9 labs solved**
+**Status: In progress — 7/9 labs solved**
 
 ## What makes this category different
 
@@ -14,6 +14,7 @@ XXE bugs live wherever an application parses XML you control — a "submit as XM
 4. [Blind XXE with out-of-band interaction via XML parameter entities](./lab-04.md) — Practitioner
 5. [Exploiting blind XXE to exfiltrate data using a malicious external DTD](./lab-05.md) — Practitioner
 6. [Exploiting blind XXE to retrieve data via error messages](./lab-06.md) — Practitioner
+7. [Exploiting XInclude to retrieve files](./lab-07.md) — Practitioner
 
 ## Cross-cutting lessons
 
@@ -27,6 +28,7 @@ XXE bugs live wherever an application parses XML you control — a "submit as XM
 - A blind sink with no reflection can still exfiltrate data via a malicious external DTD that chains two entities (read a file, then fetch a URL built from it) — and judge success by the out-of-band hit, not by the HTTP response, since a parser can act on malicious entities and still return an unrelated error afterward.
 - A blind sink can also leak data with zero OOB infrastructure: force a parse-time error whose message echoes the leaked content (feed a file's contents into a path the parser is guaranteed to fail to open), then read the error text in the response.
 - Read Java exception messages character-for-character when debugging — they usually name exactly what was malformed (a leftover placeholder, a missing prefix, a malformed hostname).
+- When attacker input is embedded into a server-side XML document rather than submitted as the whole document, DOCTYPE-based techniques don't apply — use XInclude instead, which works inline from inside a single element with no DOCTYPE at all.
 
 ---
 
