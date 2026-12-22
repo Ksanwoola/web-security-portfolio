@@ -25,4 +25,4 @@ When no response is reflected, default to Collaborator-based OOB detection rathe
 
 ---
 
-[← Lab 2](./lab-02.md) · [All SSRF labs](./README.md)
+[← Lab 2](./lab-02.md) · [All SSRF labs](./README.md) · [Lab 4 →](./lab-04.md)
