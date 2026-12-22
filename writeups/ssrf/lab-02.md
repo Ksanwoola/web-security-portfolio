@@ -31,4 +31,4 @@ Prefer Burp's native payload generators (Numbers, Dates, etc.) over hand-built e
 
 ---
 
-[← Lab 1](./lab-01.md) · [All SSRF labs](./README.md)
+[← Lab 1](./lab-01.md) · [All SSRF labs](./README.md) · [Lab 3 →](./lab-03.md)

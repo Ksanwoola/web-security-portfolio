@@ -27,7 +27,7 @@ Tooling: Kali Linux in a VM, Burp Suite Professional (proxy, Repeater, Intruder,
 | DOM-based vulnerabilities | ✅ Complete | 7/7 |
 | Cross-origin resource sharing (CORS) | ✅ Complete | 3/3 |
 | XML external entity (XXE) injection | ✅ Complete | 9/9 |
-| SSRF (Server-side request forgery) | ⏳ In progress | 2 |
+| SSRF (Server-side request forgery) | ⏳ In progress | 3 |
 | Everything else in the Academy | 🔜 Not started | — |
 
 See [`writeups/`](./writeups) for the full topic-by-topic breakdown.
@@ -43,7 +43,7 @@ writeups/
   dom-based/       — README index + one file per lab (lab-01.md ... lab-07.md)
   cors/            — README index + one file per lab (lab-01.md ... lab-03.md)
   xxe/             — README index + one file per lab (lab-01.md through lab-09.md)
-  ssrf/            — README index + one file per lab (lab-01.md, lab-02.md so far, in progress)
+  ssrf/            — README index + one file per lab (lab-01.md, lab-02.md, lab-03.md so far, in progress)
 tools/             — reusable PoC scripts and HTML templates built while solving the labs above
 notes/             — consolidated cheat sheets: general pentesting tricks, recurring mistakes, debugging patterns
 ```
