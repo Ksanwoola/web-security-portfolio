@@ -28,3 +28,4 @@ When an XXE sink gives no visible feedback — no reflection, no distinguishing 
 ---
 
 [← Lab 2](./lab-02.md) · [All XXE labs](./README.md) · [Lab 4 →](./lab-04.md)
+
