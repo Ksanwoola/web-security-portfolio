@@ -37,3 +37,4 @@ This is the simplest form of SSRF: a feature that fetches a user-supplied URL se
 ---
 
 [All SSRF labs](./README.md) · [Lab 2 →](./lab-02.md)
+
