@@ -27,3 +27,4 @@ Recognize this situation by the request shape itself: if the vulnerable request 
 ---
 
 [← Lab 6](./lab-06.md) · [All XXE labs](./README.md) · [Lab 8 →](./lab-08.md)
+

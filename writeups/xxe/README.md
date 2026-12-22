@@ -1,6 +1,6 @@
 # XML external entity (XXE) injection
 
-**Status: In progress — 7/9 labs solved**
+**Status: In progress — 8/9 labs solved**
 
 ## What makes this category different
 
@@ -15,6 +15,7 @@ XXE bugs live wherever an application parses XML you control — a "submit as XM
 5. [Exploiting blind XXE to exfiltrate data using a malicious external DTD](./lab-05.md) — Practitioner
 6. [Exploiting blind XXE to retrieve data via error messages](./lab-06.md) — Practitioner
 7. [Exploiting XInclude to retrieve files](./lab-07.md) — Practitioner
+8. [Exploiting XXE via image file upload](./lab-08.md) — Practitioner
 
 ## Cross-cutting lessons
 
@@ -29,6 +30,8 @@ XXE bugs live wherever an application parses XML you control — a "submit as XM
 - A blind sink can also leak data with zero OOB infrastructure: force a parse-time error whose message echoes the leaked content (feed a file's contents into a path the parser is guaranteed to fail to open), then read the error text in the response.
 - Read Java exception messages character-for-character when debugging — they usually name exactly what was malformed (a leftover placeholder, a missing prefix, a malformed hostname).
 - When attacker input is embedded into a server-side XML document rather than submitted as the whole document, DOCTYPE-based techniques don't apply — use XInclude instead, which works inline from inside a single element with no DOCTYPE at all.
+- "Image upload" features are a disguised-XML attack surface whenever the processing library parses vector formats (SVG) that are secretly XML.
+- When rendering leaked text visually for exfiltration, explicitly set font, spacing, and position — default rendering often overlaps or clips characters, turning a working exploit into an unreadable result.
 
 ---
 
