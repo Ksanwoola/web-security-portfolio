@@ -55,3 +55,4 @@ For a direct (non-blind) XXE file-read vulnerability, the lab's solve condition 
 ---
 
 [All XXE labs](./README.md) · [Lab 2 →](./lab-02.md)
+
