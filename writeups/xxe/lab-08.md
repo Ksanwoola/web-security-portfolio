@@ -37,3 +37,4 @@ Final correctly-rendered hostname: `ed8081e273bd`.
 ---
 
 [← Lab 7](./lab-07.md) · [All XXE labs](./README.md) · [Lab 9 →](./lab-09.md)
+

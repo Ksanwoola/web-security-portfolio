@@ -1,6 +1,6 @@
 # XML external entity (XXE) injection
 
-**Status: In progress — 8/9 labs solved**
+**Status: Complete — 9/9 labs**
 
 ## What makes this category different
 
@@ -16,6 +16,7 @@ XXE bugs live wherever an application parses XML you control — a "submit as XM
 6. [Exploiting blind XXE to retrieve data via error messages](./lab-06.md) — Practitioner
 7. [Exploiting XInclude to retrieve files](./lab-07.md) — Practitioner
 8. [Exploiting XXE via image file upload](./lab-08.md) — Practitioner
+9. [Exploiting XXE to retrieve data by repurposing a local DTD](./lab-09.md) — EXPERT
 
 ## Cross-cutting lessons
 
@@ -32,6 +33,8 @@ XXE bugs live wherever an application parses XML you control — a "submit as XM
 - When attacker input is embedded into a server-side XML document rather than submitted as the whole document, DOCTYPE-based techniques don't apply — use XInclude instead, which works inline from inside a single element with no DOCTYPE at all.
 - "Image upload" features are a disguised-XML attack surface whenever the processing library parses vector formats (SVG) that are secretly XML.
 - When rendering leaked text visually for exfiltration, explicitly set font, spacing, and position — default rendering often overlaps or clips characters, turning a working exploit into an unreadable result.
+- With zero outbound network access, check for DTDs already present on the server's filesystem (e.g. GNOME's `docbookx.dtd`) — redeclare one of their entities before referencing the real file, exploiting XML's "first declaration wins" rule to repurpose it.
+- Parameter entity references (`%name;`) and declarations (`<!ENTITY % name ...>`) have opposite whitespace rules — no space after `%` in a reference, a required space in a declaration.
 
 ---
 
