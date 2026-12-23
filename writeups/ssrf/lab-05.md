@@ -55,4 +55,4 @@ Also worth remembering:
 
 ---
 
-[← Lab 4](./lab-04.md) · [All SSRF labs](./README.md)
+[← Lab 4](./lab-04.md) · [All SSRF labs](./README.md) · [Lab 6 →](./lab-06.md)
