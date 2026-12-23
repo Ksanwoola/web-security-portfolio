@@ -1,6 +1,6 @@
 # SSRF (Server-Side Request Forgery)
 
-**Status: In progress — 6 labs solved**
+**Status: Complete — 7/7 labs**
 
 SSRF tricks a server into making an HTTP request to a URL the attacker chooses, instead of the user's own browser doing it. The server often has network access and implicit trust that an external attacker doesn't — reaching internal-only admin panels, cloud metadata endpoints, or internal APIs that aren't exposed to the public internet at all.
 
@@ -12,6 +12,7 @@ SSRF tricks a server into making an HTTP request to a URL the attacker chooses, 
 4. [SSRF with blacklist-based input filter](./lab-04.md) — Practitioner
 5. [SSRF with filter bypass via open redirection vulnerability](./lab-05.md) — Practitioner
 6. [Blind SSRF with Shellshock exploitation](./lab-06.md) — EXPERT
+7. [SSRF with whitelist-based input filter](./lab-07.md) — EXPERT
 
 ## Cross-cutting lessons
 
@@ -29,3 +30,4 @@ SSRF tricks a server into making an HTTP request to a URL the attacker chooses, 
 - A literal `&`/`=` inside a value that must survive as one `application/x-www-form-urlencoded` field has to be percent-encoded, or the server's form parser silently splits it into multiple fields — check the parsed body-parameter count if a payload seems to be getting truncated.
 - A blind SSRF vector isn't limited to the one header controlling the destination URL — check whether other headers of the original request (e.g. `User-Agent`) get silently forwarded into the resulting internal request too, since that can be the only way to deliver a payload rather than just reach a target.
 - When exfiltrating a value via a DNS subdomain (or similar side channel), submit it exactly as received before assuming part of it is random noise and trimming it.
+- A whitelist validator and the code that actually acts on a URL can parse it with subtly different logic (different decode-counts, different handling of `username@host` credentials syntax) — probe systematically (raw target → userinfo syntax → a character that breaks parsing → that character double-encoded) to find the divergence rather than guessing a final payload directly.

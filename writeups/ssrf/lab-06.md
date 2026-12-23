@@ -55,4 +55,4 @@ Also: when exfiltrating a value via a DNS subdomain, don't assume any part of th
 
 ---
 
-[← Lab 5](./lab-05.md) · [All SSRF labs](./README.md)
+[← Lab 5](./lab-05.md) · [All SSRF labs](./README.md) · [Lab 7 →](./lab-07.md)
