@@ -14,6 +14,10 @@ SSRF tricks a server into making an HTTP request to a URL the attacker chooses, 
 6. [Blind SSRF with Shellshock exploitation](./lab-06.md) — EXPERT
 7. [SSRF with whitelist-based input filter](./lab-07.md) — EXPERT
 
+---
+
+[HTTP request smuggling labs →](../http-request-smuggling/README.md)
+
 ## Cross-cutting lessons
 
 - A feature that fetches a user-supplied URL server-side can be redirected to `localhost`/internal addresses, reaching interfaces normally firewalled off from the public internet.
