@@ -51,4 +51,4 @@ Also worth remembering: not every "valid" alternative IP representation survives
 
 ---
 
-[← Lab 3](./lab-03.md) · [All SSRF labs](./README.md)
+[← Lab 3](./lab-03.md) · [All SSRF labs](./README.md) · [Lab 5 →](./lab-05.md)

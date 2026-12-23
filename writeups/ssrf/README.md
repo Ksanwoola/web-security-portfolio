@@ -1,6 +1,6 @@
 # SSRF (Server-Side Request Forgery)
 
-**Status: In progress — 4 labs solved**
+**Status: In progress — 5 labs solved**
 
 SSRF tricks a server into making an HTTP request to a URL the attacker chooses, instead of the user's own browser doing it. The server often has network access and implicit trust that an external attacker doesn't — reaching internal-only admin panels, cloud metadata endpoints, or internal APIs that aren't exposed to the public internet at all.
 
@@ -10,6 +10,7 @@ SSRF tricks a server into making an HTTP request to a URL the attacker chooses, 
 2. [Basic SSRF against another back-end system](./lab-02.md) — Apprentice
 3. [Blind SSRF with out-of-band detection](./lab-03.md) — Practitioner
 4. [SSRF with blacklist-based input filter](./lab-04.md) — Practitioner
+5. [SSRF with filter bypass via open redirection vulnerability](./lab-05.md) — Practitioner
 
 ## Cross-cutting lessons
 
@@ -22,3 +23,6 @@ SSRF tricks a server into making an HTTP request to a URL the attacker chooses, 
 - Stacked naive blacklists (one on the host, one on a keyword in the path) can be defeated simultaneously in one URL — alternative IP representations for the host, percent-encoding a character for a blocked keyword in the path.
 - When several filters return an identical generic error, isolate which one is firing by testing one variable at a time (e.g. a bypassed host against a harmless path) instead of guessing blind.
 - Not every alternative IP representation survives every protocol layer — HTTP/2's stricter `:authority` validation can reject a form (like a bare decimal integer) that would work fine over HTTP/1.1.
+- When a domain-allowlist filter can't be bypassed by spoofing the expected domain, check whether a bare relative path (no scheme/host at all) satisfies it instead — there's no domain to validate against.
+- An open redirect elsewhere in the same app is a classic way to launder an SSRF payload past a domain filter: the filter only checks the URL you give it, not where that URL's response redirects to.
+- A literal `&`/`=` inside a value that must survive as one `application/x-www-form-urlencoded` field has to be percent-encoded, or the server's form parser silently splits it into multiple fields — check the parsed body-parameter count if a payload seems to be getting truncated.
