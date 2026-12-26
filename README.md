@@ -30,7 +30,7 @@ Tooling: Kali Linux in a VM, Burp Suite Professional (proxy, Repeater, Intruder,
 | SSRF (Server-side request forgery) | ✅ Complete | 7/7 |
 | HTTP request smuggling | ⏸️ Paused | 2 |
 | OS command injection | ✅ Complete | 5/5 |
-| Server-side template injection | ⏳ In progress | 1/6 |
+| Server-side template injection | ⏳ In progress | 2/6 |
 | Everything else in the Academy | 🔜 Not started | — |
 
 See [`writeups/`](./writeups) for the full topic-by-topic breakdown.
@@ -49,7 +49,7 @@ writeups/
   ssrf/            — README index + one file per lab (lab-01.md through lab-07.md, complete)
   http-request-smuggling/ — README index + one file per lab (lab-01.md so far, in progress)
   os-command-injection/ — README index + one file per lab (lab-01.md through lab-05.md, complete)
-  server-side-template-injection/ — README index + one file per lab (lab-01.md so far, in progress)
+  server-side-template-injection/ — README index + one file per lab (lab-01.md through lab-02.md so far, in progress)
 tools/             — reusable PoC scripts and HTML templates built while solving the labs above
 notes/             — consolidated cheat sheets: general pentesting tricks, recurring mistakes, debugging patterns
 ```

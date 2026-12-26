@@ -47,4 +47,4 @@ Once `<%= %>` evaluation is confirmed, the block runs genuine Ruby, not a sandbo
 
 ---
 
-[All SSTI labs](./README.md)
+[All SSTI labs](./README.md) · [Lab 2 →](./lab-02.md)

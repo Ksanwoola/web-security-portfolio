@@ -1,6 +1,6 @@
 # Server-Side Template Injection (SSTI)
 
-**Status: In progress — 1/6 labs solved**
+**Status: In progress — 2/6 labs solved**
 
 Template engines (Jinja2, Twig, Freemarker, ERB, Velocity, Tornado, and others) combine a fixed template with user-supplied data to produce the final HTML. SSTI happens when user input is concatenated directly into the *template source* — the text the engine parses as template syntax — rather than passed in as an ordinary data value. The engine then evaluates attacker input as code, not as a literal string.
 
@@ -11,9 +11,11 @@ Unlike client-side AngularJS template injection (covered earlier in the XSS topi
 ## Labs
 
 1. [Basic server-side template injection](./lab-01.md) — Practitioner (ERB)
+2. [Basic server-side template injection (code context)](./lab-02.md) — Practitioner (Tornado)
 
 ## Cross-cutting lessons
 
 - The detection probe only tells you injection exists and (via which syntax evaluates) which engine family you're likely dealing with — the actual exploitation technique (file read/write, command execution) is specific to that engine's own feature set and has to be looked up or reasoned out separately.
 - ERB's `<%= %>` block runs **genuine Ruby**, not a restricted expression language — anything Ruby can do (including calling built-in library methods like `File.delete`) is available once evaluation is confirmed.
 - A bare, undefined word used as a function argument (e.g. `path` instead of an actual quoted file path) throws `undefined local variable or method` — the engine is telling you it needs a real value, not a placeholder-looking identifier.
+- "Code context" doesn't always mean you own the *entire* template source — the app can wrap your raw value in its own fixed `{{ }}`. A syntax error whose generated code is missing an expected opening delimiter is the signal: close the implicit wrapper first (`}}`), add your own fresh directives, and let the app's own trailing `}}` close the last one.
