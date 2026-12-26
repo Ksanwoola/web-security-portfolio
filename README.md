@@ -28,7 +28,7 @@ Tooling: Kali Linux in a VM, Burp Suite Professional (proxy, Repeater, Intruder,
 | Cross-origin resource sharing (CORS) | ✅ Complete | 3/3 |
 | XML external entity (XXE) injection | ✅ Complete | 9/9 |
 | SSRF (Server-side request forgery) | ✅ Complete | 7/7 |
-| HTTP request smuggling | ⏳ In progress | 1 |
+| HTTP request smuggling | ⏳ In progress | 2 |
 | Everything else in the Academy | 🔜 Not started | — |
 
 See [`writeups/`](./writeups) for the full topic-by-topic breakdown.
