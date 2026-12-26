@@ -67,4 +67,4 @@ This deleted the file and solved the lab.
 
 ---
 
-[All SSTI labs](./README.md) · [← Lab 1](./lab-01.md)
+[All SSTI labs](./README.md) · [← Lab 1](./lab-01.md) · [Lab 3 →](./lab-03.md)

@@ -1,6 +1,6 @@
 # Server-Side Template Injection (SSTI)
 
-**Status: In progress — 2/6 labs solved**
+**Status: In progress — 3/6 labs solved**
 
 Template engines (Jinja2, Twig, Freemarker, ERB, Velocity, Tornado, and others) combine a fixed template with user-supplied data to produce the final HTML. SSTI happens when user input is concatenated directly into the *template source* — the text the engine parses as template syntax — rather than passed in as an ordinary data value. The engine then evaluates attacker input as code, not as a literal string.
 
@@ -12,6 +12,7 @@ Unlike client-side AngularJS template injection (covered earlier in the XSS topi
 
 1. [Basic server-side template injection](./lab-01.md) — Practitioner (ERB)
 2. [Basic server-side template injection (code context)](./lab-02.md) — Practitioner (Tornado)
+3. [Server-side template injection using documentation](./lab-03.md) — Practitioner (FreeMarker, engine not given)
 
 ## Cross-cutting lessons
 
@@ -19,3 +20,4 @@ Unlike client-side AngularJS template injection (covered earlier in the XSS topi
 - ERB's `<%= %>` block runs **genuine Ruby**, not a restricted expression language — anything Ruby can do (including calling built-in library methods like `File.delete`) is available once evaluation is confirmed.
 - A bare, undefined word used as a function argument (e.g. `path` instead of an actual quoted file path) throws `undefined local variable or method` — the engine is telling you it needs a real value, not a placeholder-looking identifier.
 - "Code context" doesn't always mean you own the *entire* template source — the app can wrap your raw value in its own fixed `{{ }}`. A syntax error whose generated code is missing an expected opening delimiter is the signal: close the implicit wrapper first (`}}`), add your own fresh directives, and let the app's own trailing `}}` close the last one.
+- When the engine isn't named, fingerprint in two stages: a generic syntax probe (`{{ }}` vs `${ }`) narrows the family, then an engine-specific built-in (e.g. FreeMarker's `.now`) nails the exact engine. A malformed probe that gives no visible error doesn't mean the app isn't vulnerable — fall back to a positive-identification built-in instead. Once the engine is known, its own documentation is the fastest route to a code-execution gadget (e.g. FreeMarker's `?new` plus its own `freemarker.template.utility.Execute` class).
