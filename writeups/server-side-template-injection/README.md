@@ -1,0 +1,19 @@
+# Server-Side Template Injection (SSTI)
+
+**Status: In progress — 1/6 labs solved**
+
+Template engines (Jinja2, Twig, Freemarker, ERB, Velocity, Tornado, and others) combine a fixed template with user-supplied data to produce the final HTML. SSTI happens when user input is concatenated directly into the *template source* — the text the engine parses as template syntax — rather than passed in as an ordinary data value. The engine then evaluates attacker input as code, not as a literal string.
+
+Detection is simple in concept: submit something that's meaningless as plain text but meaningful as template syntax — `${7*7}` or `{{7*7}}` — and see whether the response echoes it literally or evaluates it to `49`. Which syntax family evaluates (`${ }`, `{{ }}`, `<% %>`, etc.) narrows down which engine is in play.
+
+Unlike client-side AngularJS template injection (covered earlier in the XSS topic, exploitable entirely in the browser), SSTI runs on the server — and because template engines frequently expose a path to calling arbitrary functions or methods, it can often escalate from "evaluate an expression" to full remote code execution.
+
+## Labs
+
+1. [Basic server-side template injection](./lab-01.md) — Practitioner (ERB)
+
+## Cross-cutting lessons
+
+- The detection probe only tells you injection exists and (via which syntax evaluates) which engine family you're likely dealing with — the actual exploitation technique (file read/write, command execution) is specific to that engine's own feature set and has to be looked up or reasoned out separately.
+- ERB's `<%= %>` block runs **genuine Ruby**, not a restricted expression language — anything Ruby can do (including calling built-in library methods like `File.delete`) is available once evaluation is confirmed.
+- A bare, undefined word used as a function argument (e.g. `path` instead of an actual quoted file path) throws `undefined local variable or method` — the engine is telling you it needs a real value, not a placeholder-looking identifier.
