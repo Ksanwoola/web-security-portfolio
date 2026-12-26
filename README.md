@@ -29,6 +29,7 @@ Tooling: Kali Linux in a VM, Burp Suite Professional (proxy, Repeater, Intruder,
 | XML external entity (XXE) injection | ✅ Complete | 9/9 |
 | SSRF (Server-side request forgery) | ✅ Complete | 7/7 |
 | HTTP request smuggling | ⏸️ Paused | 2 |
+| OS command injection | ⏳ In progress | 2/6 |
 | Everything else in the Academy | 🔜 Not started | — |
 
 See [`writeups/`](./writeups) for the full topic-by-topic breakdown.
@@ -46,6 +47,7 @@ writeups/
   xxe/             — README index + one file per lab (lab-01.md through lab-09.md)
   ssrf/            — README index + one file per lab (lab-01.md through lab-07.md, complete)
   http-request-smuggling/ — README index + one file per lab (lab-01.md so far, in progress)
+  os-command-injection/ — README index + one file per lab (lab-01.md, lab-02.md so far, in progress)
 tools/             — reusable PoC scripts and HTML templates built while solving the labs above
 notes/             — consolidated cheat sheets: general pentesting tricks, recurring mistakes, debugging patterns
 ```
