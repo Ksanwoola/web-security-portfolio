@@ -1,6 +1,6 @@
 # OS Command Injection
 
-**Status: In progress — 4/6 labs solved**
+**Status: Complete — 5/5 labs solved**
 
 OS command injection happens when a web application builds a string containing user-supplied input and hands that string to the operating system's shell to execute (e.g. via `shell_exec()`, `os.system()`, `child_process.exec()`). The shell doesn't just run one command — it understands separator characters (`;`, `&&`, `|`, backticks/`$()`) that mean "stop, and run something else." If user input reaches that string unsanitized, an attacker can chain an arbitrary command onto whatever the application intended to run.
 
@@ -10,6 +10,7 @@ OS command injection happens when a web application builds a string containing u
 2. [Blind OS command injection with time delays](./lab-02.md) — Practitioner
 3. [Blind OS command injection with output redirection](./lab-03.md) — Practitioner
 4. [Blind OS command injection with out-of-band interaction](./lab-04.md) — Practitioner
+5. [Blind OS command injection with out-of-band data exfiltration](./lab-05.md) — Practitioner
 
 ## Cross-cutting lessons
 
@@ -21,3 +22,4 @@ OS command injection happens when a web application builds a string containing u
 - Redirecting command output (`>`) into any folder the app serves statically turns a fully blind sink into a readable one — read the result via a completely separate request to that static path instead of the injection response itself.
 - When neither timing nor a writable served path is available, Burp Collaborator (DNS/HTTP out-of-band callback) is the fallback — exactly the same technique used for blind SQLi, XXE, and SSRF.
 - If clipboard sharing between host and VM is unreliable, Burp's right-click **"Insert Collaborator payload"** inside a request editor generates and inserts a fresh payload domain with no clipboard step at all.
+- Nested command substitution (`$(outer $(inner))`) turns an OOB channel from a yes/no execution proof into an actual data-exfiltration channel — the inner substitution's output becomes literal text glued into whatever the outer command targets (a DNS hostname, here), with no separating space, and every nesting level needs its own matching closing parenthesis.

@@ -33,4 +33,4 @@ Burp's **"Insert Collaborator payload"** right-click option is a reliable, clipb
 
 ---
 
-[All OS command injection labs](./README.md) · [← Lab 3](./lab-03.md)
+[All OS command injection labs](./README.md) · [← Lab 3](./lab-03.md) · [Lab 5 →](./lab-05.md)
