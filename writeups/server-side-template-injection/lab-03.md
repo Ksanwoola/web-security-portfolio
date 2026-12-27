@@ -55,4 +55,4 @@ Once the specific engine is known, its own official documentation is the fastest
 
 ---
 
-[All SSTI labs](./README.md) · [← Lab 2](./lab-02.md)
+[All SSTI labs](./README.md) · [← Lab 2](./lab-02.md) · [Lab 4 →](./lab-04.md)
