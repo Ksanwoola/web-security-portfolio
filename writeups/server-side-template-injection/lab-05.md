@@ -33,3 +33,4 @@ Not every SSTI needs a sandbox-escape or RCE gadget chain. When user input is re
 ---
 
 [All SSTI labs](./README.md) · [← Lab 4](./lab-04.md) · [Lab 6 →](./lab-06.md)
+
