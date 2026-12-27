@@ -21,3 +21,4 @@ A filter that only blocks `../`-style relative traversal sequences says nothing 
 ---
 
 [All path traversal labs](./README.md) · [← Lab 1](./lab-01.md) · [Lab 3 →](./lab-03.md)
+
