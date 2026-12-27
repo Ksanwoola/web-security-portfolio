@@ -21,3 +21,4 @@ A single-pass string replacement is not the same as a recursive/iterative one. A
 ---
 
 [All path traversal labs](./README.md) · [← Lab 2](./lab-02.md) · [Lab 4 →](./lab-04.md)
+
