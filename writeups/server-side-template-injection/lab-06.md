@@ -46,3 +46,4 @@ A sandbox that only restricts one specific mechanism (here, FreeMarker's `?new` 
 ---
 
 [All SSTI labs](./README.md) · [← Lab 5](./lab-05.md) · [Lab 7 →](./lab-07.md)
+

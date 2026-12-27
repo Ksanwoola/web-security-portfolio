@@ -1,6 +1,6 @@
 # Server-Side Template Injection (SSTI)
 
-**Status: In progress — 6/7 labs solved** (sidebar confirms 7 labs total in this topic: one EXPERT lab remains — "with a custom exploit")
+**Status: COMPLETE — 7/7 labs solved**
 
 Template engines (Jinja2, Twig, Freemarker, ERB, Velocity, Tornado, and others) combine a fixed template with user-supplied data to produce the final HTML. SSTI happens when user input is concatenated directly into the *template source* — the text the engine parses as template syntax — rather than passed in as an ordinary data value. The engine then evaluates attacker input as code, not as a literal string.
 
@@ -16,6 +16,7 @@ Unlike client-side AngularJS template injection (covered earlier in the XSS topi
 4. [Server-side template injection in an unknown language with a documented exploit](./lab-04.md) — Practitioner (Handlebars)
 5. [Server-side template injection with information disclosure via user-supplied objects](./lab-05.md) — Practitioner (Django)
 6. [Server-side template injection in a sandboxed environment](./lab-06.md) — EXPERT (FreeMarker)
+7. [Server-side template injection with a custom exploit](./lab-07.md) — EXPERT (Twig)
 
 ## Cross-cutting lessons
 
@@ -29,3 +30,4 @@ Unlike client-side AngularJS template injection (covered earlier in the XSS topi
 - When pasting a long, special-character-heavy payload into an HTTP request by hand keeps silently breaking (raw line breaks corrupting request framing, stray leftover text, truncation during manual edits), stop fighting the raw text editor and use the tool's structured parameter editor instead (e.g. Burp's Inspector "Request query parameters" panel) — it handles encoding correctly and can't lose part of the value mid-edit.
 - Not every SSTI needs a sandbox-escape or RCE gadget chain: when a template renders using the app's *full shared context* rather than an isolated one, a sensitive object (like Django's `settings` module) may be reachable by plain dotted attribute access, with nothing more exotic than guessing the right name — even in an engine (Django) whose `{{ }}` syntax deliberately blocks arithmetic and function calls, same restricted-syntax pattern as Handlebars.
 - A sandbox that only restricts one specific mechanism (FreeMarker's `?new` class-instantiation built-in, gated via `TemplateClassResolver`) can be worthless if the engine exposes any other route to the same underlying platform's objects — here, calling an ordinary method (`.getClass()`) on an object the app already placed in context, then walking pure Java reflection (`getProtectionDomain()` → `getCodeSource()` → `getLocation()` → URI-resolve an arbitrary path → `openStream()`/`readAllBytes()`) with no `?new` anywhere in the chain. A stack trace naming the exact resolver/built-in that threw (`TemplateClassResolver`, `NewBI`) is a strong clue the block is narrower than it looks.
+- Not every SSTI has a known, documented RCE gadget. When the textbook technique for an engine (e.g. Twig's `_self.env.registerUndefinedFilterCallback`/`getFilter` trick) doesn't fire cleanly against a specific app/version, the real exploit may need to be assembled from the application's *own* objects and features instead: an object already in the template context, a method disclosed by an unrelated feature's own error message, a read primitive repurposed from something else entirely (an avatar-display feature abused to read arbitrary files, including the app's own source code), and a destructive method found *by reading that disclosed source*. For a multi-step, stateful exploit (set state, then trigger an action depending on it), confirm each step renders cleanly before chaining the next — combining them in one request can run a later step against stale/unset state and produce a confusing error instead of a clean failure.
