@@ -1,0 +1,21 @@
+# Access Control Vulnerabilities
+
+**Status: In progress — 1/? labs solved**
+
+Access control decides, given who a user is, what they're allowed to do or see. It's distinct from authentication (proving who you are) — access control is the check that runs *after* that, on every request, deciding whether this specific user is permitted to do this specific thing. Broken access control has topped the OWASP Top 10 as the single most common web vulnerability category for consecutive years.
+
+Three broad categories:
+
+- **Vertical** — a user performs an action that should require a *higher privilege level* than they have (e.g. a regular user reaching admin-only functionality).
+- **Horizontal** — a user accesses *someone else's* data or account at the *same* privilege level (the classic IDOR family — `?id=123` → `?id=124`).
+- **Context-dependent / business-logic** — access is nominally restricted correctly, but the app fails to enforce the right *order of steps* or *state* (e.g. skipping ahead in a multi-step process, or acting on a permission after it should've been revoked).
+
+The common thread: almost every one of these bugs comes from trusting something the client controls — a hidden link, an editable parameter, a "disabled" button in the UI — instead of enforcing the real check server-side on every request.
+
+## Labs
+
+1. [Unprotected admin functionality](./lab-01.md) — Apprentice
+
+## Cross-cutting lessons
+
+- "Security by obscurity" (an unlinked admin page at a non-obvious URL) isn't access control — if nothing server-side actually verifies the user's role, the only thing protecting the page is whether an attacker can find the URL. `robots.txt` is a classic way these paths leak: a site explicitly tells search engines not to index a path, which just hands an attacker the exact path to go look at.
