@@ -1,6 +1,6 @@
 # Access Control Vulnerabilities
 
-**Status: In progress — 1/? labs solved**
+**Status: In progress — 2/? labs solved**
 
 Access control decides, given who a user is, what they're allowed to do or see. It's distinct from authentication (proving who you are) — access control is the check that runs *after* that, on every request, deciding whether this specific user is permitted to do this specific thing. Broken access control has topped the OWASP Top 10 as the single most common web vulnerability category for consecutive years.
 
@@ -15,7 +15,9 @@ The common thread: almost every one of these bugs comes from trusting something 
 ## Labs
 
 1. [Unprotected admin functionality](./lab-01.md) — Apprentice
+2. [Unprotected admin functionality with unpredictable URL](./lab-02.md) — Apprentice
 
 ## Cross-cutting lessons
 
 - "Security by obscurity" (an unlinked admin page at a non-obvious URL) isn't access control — if nothing server-side actually verifies the user's role, the only thing protecting the page is whether an attacker can find the URL. `robots.txt` is a classic way these paths leak: a site explicitly tells search engines not to index a path, which just hands an attacker the exact path to go look at.
+- Even a genuinely unguessable URL can leak through client-side code. Conditional JavaScript (`if (isAdmin) { ...hardcoded admin URL... }`) still ships the dead branch's full source to every visitor's browser — the condition only controls whether a link gets *displayed*, not whether the browser ever receives the code or the URL inside it. View-source (or a proxy) reveals it regardless of whether the condition was true.

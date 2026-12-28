@@ -28,3 +28,4 @@ An unlinked or "guessable-but-not-linked" URL provides zero actual security — 
 ---
 
 [All access control labs](./README.md) · [Lab 2 →](./lab-02.md)
+
