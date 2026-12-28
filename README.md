@@ -32,7 +32,7 @@ Tooling: Kali Linux in a VM, Burp Suite Professional (proxy, Repeater, Intruder,
 | OS command injection | ✅ Complete | 5/5 |
 | Server-side template injection | ✅ Complete | 7/7 |
 | Path traversal | ✅ Complete | 6/6 |
-| Access control vulnerabilities | ⏳ In progress | 7/13 |
+| Access control vulnerabilities | ⏳ In progress | 8/13 |
 | Everything else in the Academy | 🔜 Not started | — |
 
 See [`writeups/`](./writeups) for the full topic-by-topic breakdown.
