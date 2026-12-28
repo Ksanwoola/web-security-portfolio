@@ -1,6 +1,6 @@
 # Access Control Vulnerabilities
 
-**Status: In progress — 8/13 labs solved**
+**Status: In progress — 9/13 labs solved**
 
 Access control decides, given who a user is, what they're allowed to do or see. It's distinct from authentication (proving who you are) — access control is the check that runs *after* that, on every request, deciding whether this specific user is permitted to do this specific thing. Broken access control has topped the OWASP Top 10 as the single most common web vulnerability category for consecutive years.
 
@@ -22,6 +22,7 @@ The common thread: almost every one of these bugs comes from trusting something 
 6. [User ID controlled by request parameter, with unpredictable user IDs](./lab-06.md) — Apprentice
 7. [User ID controlled by request parameter with data leakage in redirect](./lab-07.md) — Apprentice
 8. [User ID controlled by request parameter with password disclosure](./lab-08.md) — Apprentice
+9. [Insecure direct object references](./lab-09.md) — Apprentice
 
 ## Cross-cutting lessons
 
@@ -33,3 +34,4 @@ The common thread: almost every one of these bugs comes from trusting something 
 - Switching to unguessable identifiers (GUIDs) only helps if the app never discloses them elsewhere — author bylines, comments, API responses. The underlying bug (no ownership check) is identical; unpredictable-but-leaked is not meaningfully safer than predictable.
 - A redirect response (`3xx`) can still carry a sensitive response body underneath it — the check deciding "redirect instead of show" doesn't automatically mean the data was never rendered into the response. Always inspect the raw body in a proxy rather than assuming a redirect means nothing leaked; a browser following `Location` automatically would never reveal this.
 - A "masked" password input (`type="password"`, shown as dots) is a UI/CSS behavior only — the real value still ships to the client in the HTML `value` attribute, in plaintext, readable the moment you look at the raw response instead of the rendered page. The actual fix is to never pre-fill a current credential back into any form at all, masked or not.
+- IDOR via sequential file/record naming: when user-generated content is persisted under predictable, incrementing identifiers (`1.txt`, `2.txt`, ...) with no ownership check at retrieval time, simply trying nearby values can surface other users' data — the same underlying bug as a predictable `id` parameter, just through a file-serving endpoint.
