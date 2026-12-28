@@ -1,6 +1,6 @@
 # Access Control Vulnerabilities
 
-**Status: In progress — 7/? labs solved**
+**Status: In progress — 7/13 labs solved**
 
 Access control decides, given who a user is, what they're allowed to do or see. It's distinct from authentication (proving who you are) — access control is the check that runs *after* that, on every request, deciding whether this specific user is permitted to do this specific thing. Broken access control has topped the OWASP Top 10 as the single most common web vulnerability category for consecutive years.
 
