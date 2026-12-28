@@ -1,6 +1,6 @@
 # Access Control Vulnerabilities
 
-**Status: In progress — 11/13 labs solved**
+**Status: In progress — 12/13 labs solved**
 
 Access control decides, given who a user is, what they're allowed to do or see. It's distinct from authentication (proving who you are) — access control is the check that runs *after* that, on every request, deciding whether this specific user is permitted to do this specific thing. Broken access control has topped the OWASP Top 10 as the single most common web vulnerability category for consecutive years.
 
@@ -25,6 +25,7 @@ The common thread: almost every one of these bugs comes from trusting something 
 9. [Insecure direct object references](./lab-09.md) — Apprentice
 10. [URL-based access control can be circumvented](./lab-10.md) — Practitioner
 11. [Method-based access control can be circumvented](./lab-11.md) — Practitioner
+12. [Multi-step process with no access control on one step](./lab-12.md) — Practitioner
 
 ## Cross-cutting lessons
 
@@ -39,3 +40,4 @@ The common thread: almost every one of these bugs comes from trusting something 
 - IDOR via sequential file/record naming: when user-generated content is persisted under predictable, incrementing identifiers (`1.txt`, `2.txt`, ...) with no ownership check at retrieval time, simply trying nearby values can surface other users' data — the same underlying bug as a predictable `id` parameter, just through a file-serving endpoint.
 - Access control split across layers (a front-end proxy blocking by literal path, a back-end framework routing by a trusted header like `X-Original-URL`) is only as strong as the layer that's easiest to fool. If the two layers don't agree on what determines a request's real destination, whatever mechanism the back-end trusts but the front-end never inspects is a bypass. Enforce the check in the application itself, not in infrastructure filtering by path alone.
 - Access control gated on the HTTP method rather than the authenticated user's role means every method capable of reaching the same endpoint needs the same check applied — checking "is this a POST?" instead of "is this user an admin?" leaves a gap on any other verb (`GET`, a mangled method name) that reaches the identical logic. Separately: always confirm a session cookie is genuinely live (a `200` on a known-authenticated page, not a redirect to `/login`) before trusting test results built on it — a stale cookie rejected on every method can look exactly like working access control.
+- In a multi-step process, the access check has to be re-verified on every step that performs the sensitive action, not just the first one. The UI's "confirm" step is just another independent HTTP request — if it trusts that reaching it means an earlier step already authorized the caller, sending that final request directly, skipping the earlier steps, bypasses the control entirely.
