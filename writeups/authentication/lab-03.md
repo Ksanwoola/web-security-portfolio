@@ -33,4 +33,4 @@ A reset token is only a meaningful security control if the server enforces a str
 
 ---
 
-[All authentication labs](./README.md) · [← Lab 2](./lab-02.md)
+[All authentication labs](./README.md) · [← Lab 2](./lab-02.md) · [Lab 4 →](./lab-04.md)
