@@ -1,6 +1,6 @@
 # Authentication Vulnerabilities
 
-**Status: In progress — 4/? labs solved**
+**Status: In progress — 5/? labs solved**
 
 Access control (covered in the previous topic) is about what an already-identified user is allowed to do. Authentication is the layer underneath it — proving who you are in the first place. This topic covers flaws in that proving process: enumerating valid usernames, brute-forcing or cracking passwords, broken brute-force protections, 2FA logic flaws, and other ways login mechanisms can fail.
 
@@ -10,6 +10,7 @@ Access control (covered in the previous topic) is about what an already-identifi
 2. [2FA simple bypass](./lab-02.md) — Apprentice
 3. [Password reset broken logic](./lab-03.md) — Apprentice
 4. [Username enumeration via subtly different responses](./lab-04.md) — Practitioner
+5. [Username enumeration via response timing](./lab-05.md) — Practitioner
 
 ## Cross-cutting lessons
 
@@ -18,3 +19,5 @@ Access control (covered in the previous topic) is about what an already-identifi
 - A successful login often returns a different HTTP status code (a `302` redirect) in addition to a different response length than a failed one — sorting Intruder results by status code is often a faster signal than length alone.
 - Multi-factor authentication is only real if the server enforces an intermediate "password verified, 2FA pending" session state and refuses protected resources until it's cleared. If the full session is granted right after the password step, the 2FA code page is just a client-side formality — skip the redirect to it entirely and request a protected page directly with the same session.
 - A password-reset token is only meaningful if the server binds it one-to-one with the account it was issued for and checks that binding on every reset submission. An endpoint accepting both a token and a username as separate fields needs to verify they actually match — otherwise a token legitimately obtained for your own account can simply be replayed with someone else's username swapped in.
+- Timing side-channels are real but extremely noisy — a single Intruder run's "slowest response" can change between re-runs just from network jitter. Widen the gap at the source instead of trying to detect a small one precisely (e.g. an artificially long password inflates a hash-comparison timing gap from ~30ms to several hundred ms), and cross-check any suspicious result against a known-good baseline account run through the identical test.
+- IP-based brute-force lockouts that trust the `X-Forwarded-For` header are trivially bypassed by rotating its value per request (e.g. a Pitchfork payload position incrementing it alongside the real attack payload) — client-supplied headers are never a real security boundary.

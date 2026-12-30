@@ -37,4 +37,4 @@ When a response-length-based enumeration signal seems too noisy to isolate (a sm
 
 ---
 
-[All authentication labs](./README.md) · [← Lab 3](./lab-03.md)
+[All authentication labs](./README.md) · [← Lab 3](./lab-03.md) · [Lab 5 →](./lab-05.md)
