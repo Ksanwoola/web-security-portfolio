@@ -27,4 +27,4 @@ Any state used to decide "who is this verification step for" has to be bound to 
 
 ---
 
-[All authentication labs](./README.md) · [← Lab 7](./lab-07.md)
+[All authentication labs](./README.md) · [← Lab 7](./lab-07.md) · [Lab 9 →](./lab-09.md)
