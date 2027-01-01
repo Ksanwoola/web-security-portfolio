@@ -1,6 +1,6 @@
 # Authentication Vulnerabilities
 
-**Status: In progress — 7/? labs solved**
+**Status: In progress — 8/? labs solved**
 
 Access control (covered in the previous topic) is about what an already-identified user is allowed to do. Authentication is the layer underneath it — proving who you are in the first place. This topic covers flaws in that proving process: enumerating valid usernames, brute-forcing or cracking passwords, broken brute-force protections, 2FA logic flaws, and other ways login mechanisms can fail.
 
@@ -13,6 +13,7 @@ Access control (covered in the previous topic) is about what an already-identifi
 5. [Username enumeration via response timing](./lab-05.md) — Practitioner
 6. [Broken brute-force protection, IP block](./lab-06.md) — Practitioner
 7. [Username enumeration via account lock](./lab-07.md) — Practitioner
+8. [2FA broken logic](./lab-08.md) — Practitioner
 
 ## Cross-cutting lessons
 
@@ -25,3 +26,4 @@ Access control (covered in the previous topic) is about what an already-identifi
 - IP-based brute-force lockouts that trust the `X-Forwarded-For` header are trivially bypassed by rotating its value per request (e.g. a Pitchfork payload position incrementing it alongside the real attack payload) — client-supplied headers are never a real security boundary.
 - A lockout's reset condition matters as much as its trigger condition. "Block after N failed attempts, reset on any success" is not the same as "reset on success *for the account being attacked*" — if an attacker has any valid account on the system, they can interleave that login to keep resetting the counter indefinitely. When an Intruder attack depends on requests landing in a specific order (not just independent guesses), set Resource pool concurrency to 1 — it's the difference between the attack working and silently failing.
 - Account locking itself can be an enumeration oracle: if only valid usernames are capable of reaching a "locked" state, the mere appearance of a distinct lockout message (separate from "invalid username or password") reveals which usernames exist, before a single password has been guessed. When you already know the exact wording of two or three possible response messages, add a Grep - Match rule in Intruder for each one rather than eyeballing lengths — it turns a big result set into clean match/no-match columns, and "matches neither known message" is often the fastest way to spot a successful login.
+- A second authentication factor is only as strong as whatever decides *whose* factor is being checked. If that's a client-controllable value (a `verify=<username>` cookie, a hidden field, a query parameter) rather than something bound server-side to the already-authenticated session, an attacker with any valid account at all can redirect the 2FA check onto a different username and brute-force a short numeric code directly — no knowledge of the victim's password needed. Separately: editing session cookies by hand in browser DevTools is fragile against pages that reset the session on every load of `/login` (anti-fixation behavior) — replaying the actual winning request (or using Burp's built-in "request in browser" against it) is more reliable than manual cookie surgery.

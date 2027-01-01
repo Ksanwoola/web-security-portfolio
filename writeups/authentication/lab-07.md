@@ -30,4 +30,4 @@ Account locking is a reasonable defense against targeted brute-forcing, but only
 
 ---
 
-[All authentication labs](./README.md) · [← Lab 6](./lab-06.md)
+[All authentication labs](./README.md) · [← Lab 6](./lab-06.md) · [Lab 8 →](./lab-08.md)
