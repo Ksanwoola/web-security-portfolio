@@ -25,4 +25,4 @@ A rate-limit or lockout mechanism is only as strong as what it actually counts. 
 
 ---
 
-[All authentication labs](./README.md) · [← Lab 5](./lab-05.md)
+[All authentication labs](./README.md) · [← Lab 5](./lab-05.md) · [Lab 7 →](./lab-07.md)
