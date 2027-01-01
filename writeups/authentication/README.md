@@ -1,6 +1,6 @@
 # Authentication Vulnerabilities
 
-**Status: In progress — 5/? labs solved**
+**Status: In progress — 6/? labs solved**
 
 Access control (covered in the previous topic) is about what an already-identified user is allowed to do. Authentication is the layer underneath it — proving who you are in the first place. This topic covers flaws in that proving process: enumerating valid usernames, brute-forcing or cracking passwords, broken brute-force protections, 2FA logic flaws, and other ways login mechanisms can fail.
 
@@ -11,6 +11,7 @@ Access control (covered in the previous topic) is about what an already-identifi
 3. [Password reset broken logic](./lab-03.md) — Apprentice
 4. [Username enumeration via subtly different responses](./lab-04.md) — Practitioner
 5. [Username enumeration via response timing](./lab-05.md) — Practitioner
+6. [Broken brute-force protection, IP block](./lab-06.md) — Practitioner
 
 ## Cross-cutting lessons
 
@@ -21,3 +22,4 @@ Access control (covered in the previous topic) is about what an already-identifi
 - A password-reset token is only meaningful if the server binds it one-to-one with the account it was issued for and checks that binding on every reset submission. An endpoint accepting both a token and a username as separate fields needs to verify they actually match — otherwise a token legitimately obtained for your own account can simply be replayed with someone else's username swapped in.
 - Timing side-channels are real but extremely noisy — a single Intruder run's "slowest response" can change between re-runs just from network jitter. Widen the gap at the source instead of trying to detect a small one precisely (e.g. an artificially long password inflates a hash-comparison timing gap from ~30ms to several hundred ms), and cross-check any suspicious result against a known-good baseline account run through the identical test.
 - IP-based brute-force lockouts that trust the `X-Forwarded-For` header are trivially bypassed by rotating its value per request (e.g. a Pitchfork payload position incrementing it alongside the real attack payload) — client-supplied headers are never a real security boundary.
+- A lockout's reset condition matters as much as its trigger condition. "Block after N failed attempts, reset on any success" is not the same as "reset on success *for the account being attacked*" — if an attacker has any valid account on the system, they can interleave that login to keep resetting the counter indefinitely. When an Intruder attack depends on requests landing in a specific order (not just independent guesses), set Resource pool concurrency to 1 — it's the difference between the attack working and silently failing.

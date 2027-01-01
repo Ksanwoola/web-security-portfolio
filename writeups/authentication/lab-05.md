@@ -32,4 +32,4 @@ A timing side-channel is real signal, but it's also the noisiest kind of signal 
 
 ---
 
-[All authentication labs](./README.md) · [← Lab 4](./lab-04.md)
+[All authentication labs](./README.md) · [← Lab 4](./lab-04.md) · [Lab 6 →](./lab-06.md)

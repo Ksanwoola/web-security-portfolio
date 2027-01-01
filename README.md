@@ -33,7 +33,7 @@ Tooling: Kali Linux in a VM, Burp Suite Professional (proxy, Repeater, Intruder,
 | Server-side template injection | ✅ Complete | 7/7 |
 | Path traversal | ✅ Complete | 6/6 |
 | Access control vulnerabilities | ✅ Complete | 13/13 |
-| Authentication vulnerabilities | ⏳ In progress | 5/? |
+| Authentication vulnerabilities | ⏳ In progress | 6/? |
 | Everything else in the Academy | 🔜 Not started | — |
 
 See [`writeups/`](./writeups) for the full topic-by-topic breakdown.
@@ -55,7 +55,7 @@ writeups/
   server-side-template-injection/ — README index + one file per lab (lab-01.md through lab-07.md, complete)
   path-traversal/  — README index + one file per lab (lab-01.md through lab-06.md — topic complete, 6/6)
   access-control/  — README index + one file per lab (lab-01.md through lab-13.md — topic complete, 13/13)
-  authentication/  — README index + one file per lab (lab-01.md through lab-05.md so far, in progress)
+  authentication/  — README index + one file per lab (lab-01.md through lab-06.md so far, in progress)
 tools/             — reusable PoC scripts and HTML templates built while solving the labs above
 notes/             — consolidated cheat sheets: general pentesting tricks, recurring mistakes, debugging patterns
 ```
