@@ -1,6 +1,6 @@
 # Authentication Vulnerabilities
 
-**Status: In progress — 9/14 labs solved**
+**Status: In progress — 10/14 labs solved**
 
 Access control (covered in the previous topic) is about what an already-identified user is allowed to do. Authentication is the layer underneath it — proving who you are in the first place. This topic covers flaws in that proving process: enumerating valid usernames, brute-forcing or cracking passwords, broken brute-force protections, 2FA logic flaws, and other ways login mechanisms can fail.
 
@@ -15,6 +15,7 @@ Access control (covered in the previous topic) is about what an already-identifi
 7. [Username enumeration via account lock](./lab-07.md) — Practitioner
 8. [2FA broken logic](./lab-08.md) — Practitioner
 9. [Brute-forcing a stay-logged-in cookie](./lab-09.md) — Practitioner
+10. [Offline password cracking](./lab-10.md) — Practitioner
 
 ## Cross-cutting lessons
 
@@ -29,3 +30,4 @@ Access control (covered in the previous topic) is about what an already-identifi
 - Account locking itself can be an enumeration oracle: if only valid usernames are capable of reaching a "locked" state, the mere appearance of a distinct lockout message (separate from "invalid username or password") reveals which usernames exist, before a single password has been guessed. When you already know the exact wording of two or three possible response messages, add a Grep - Match rule in Intruder for each one rather than eyeballing lengths — it turns a big result set into clean match/no-match columns, and "matches neither known message" is often the fastest way to spot a successful login.
 - A second authentication factor is only as strong as whatever decides *whose* factor is being checked. If that's a client-controllable value (a `verify=<username>` cookie, a hidden field, a query parameter) rather than something bound server-side to the already-authenticated session, an attacker with any valid account at all can redirect the 2FA check onto a different username and brute-force a short numeric code directly — no knowledge of the victim's password needed. Separately: editing session cookies by hand in browser DevTools is fragile against pages that reset the session on every load of `/login` (anti-fixation behavior) — replaying the actual winning request (or using Burp's built-in "request in browser" against it) is more reliable than manual cookie surgery.
 - A persistent-login cookie is only as strong as the hardest part of reproducing it. If the format (`username:hash(password)`, base64-wrapped) can be reverse-engineered just by inspecting your own valid cookie, and the hash itself is a fast, unsalted, unkeyed digest (plain MD5 with no server-side secret mixed in), the whole scheme is just an obfuscated password brute-force away from being forgeable for any account. Burp Intruder's **Payload Processing** rules (chained in order: Hash → Add prefix/suffix → Encode) can reproduce an entire multi-step cookie-derivation pipeline automatically from a plain wordlist, without precomputing anything by hand.
+- Stored XSS severity escalates fast once you think beyond `alert(1)`: redirecting `document.location` to an attacker server with `document.cookie` appended turns any script-injection point into a silent cookie-exfiltration channel against whoever views the page — no interaction needed if a victim (human or simulated) visits it naturally. Combined with a weak client-readable credential scheme (e.g. a fast unsalted hash in a cookie, as in Lab 9), stealing that cookie is equivalent to stealing the underlying password. Also: HTML-entity-encoded output can look like a raw quote-breakout when inspected via DevTools (which decodes entities for display) — always check whether the *rendered* DOM node is one cohesive attribute value versus genuinely broken out of it before concluding an injection succeeded.

@@ -31,4 +31,4 @@ A persistent-login cookie needs the same protection as a password itself: it mus
 
 ---
 
-[All authentication labs](./README.md) · [← Lab 8](./lab-08.md)
+[All authentication labs](./README.md) · [← Lab 8](./lab-08.md) · [Lab 10 →](./lab-10.md)
