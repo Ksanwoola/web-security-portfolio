@@ -2,8 +2,6 @@
 
 A hands-on learning journal from someone going from complete beginner to (eventually) bug bounty hunter — documenting every lab solved, the actual debugging process behind each solve, and the reusable scripts/templates built along the way.
 
-This isn't a polished "I knew the answer all along" writeup collection. It keeps the real investigative process — wrong hypotheses, dead ends, environment quirks, and the actual moment something clicked — because that's usually more useful to another learner than a clean final payload with no story behind it.
-
 ## Goal
 
 Become a bug bounty hunter, following a staged roadmap:
